@@ -1,0 +1,504 @@
+/* ==============================
+   Poções e Soluções — style.css
+   SCC0219 — Atividade Prática 2
+   ============================== */
+
+/* reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* variáveis de cor — paleta escura */
+:root {
+  --bg:          #1a1a2e;
+  --bg-alt:      #16213e;
+  --bg-card:     #0f3460;
+  --accent:      #c8a951;       /* dourado envelhecido */
+  --accent-dim:  #9e7f32;
+  --text:        #e8e0d0;
+  --text-muted:  #a89d88;
+  --border:      #2e3a5a;
+  --danger:      #c0392b;
+  --success:     #27ae60;
+}
+
+/* tipografia */
+body {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ====== HEADER ====== */
+.site-header {
+  background-color: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.logo-symbol {
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+nav a {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.btn-admin {
+  background-color: var(--bg-card);
+  color: var(--accent) !important;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--accent-dim);
+  font-size: 0.9rem;
+}
+
+.btn-admin:hover {
+  background-color: var(--accent);
+  color: var(--bg) !important;
+}
+
+/* ====== HERO ====== */
+.hero {
+  background: linear-gradient(135deg, var(--bg-alt) 0%, #0a0a1a 100%);
+  padding: 6rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+}
+
+.hero-sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+/* ====== BOTÃO PRIMÁRIO ====== */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--bg);
+  padding: 0.7rem 2rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dim);
+  text-decoration: none;
+  color: var(--text);
+}
+
+/* ====== SEÇÕES GERAIS ====== */
+.section {
+  padding: 4rem 0;
+}
+
+.section h2 {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  margin-top: -1rem;
+  margin-bottom: 2rem;
+}
+
+/* sobre */
+.section-sobre {
+  background-color: var(--bg);
+}
+
+.section-sobre p {
+  color: var(--text-muted);
+  max-width: 700px;
+  margin-bottom: 1rem;
+}
+
+/* história */
+.section-historia {
+  background-color: var(--bg-alt);
+}
+
+.historia-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 700px;
+}
+
+.historia-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.historia-ano {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 60px;
+  padding-top: 0.2rem;
+}
+
+.historia-texto h3 {
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.historia-texto p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ====== GRID DE POÇÕES ====== */
+.section-pocoes {
+  background-color: var(--bg);
+}
+
+.pocoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.pocao-card {
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+
+.pocao-card:hover {
+  border-color: var(--accent-dim);
+}
+
+.pocao-card-img {
+  width: 100%;
+  height: 220px;
+  background-color: #0d1b35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.pocao-card-img img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  padding: 0.8rem;
+}
+
+.pocao-card-body {
+  padding: 1.2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pocao-card-body h3 {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.pocao-card-body p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.pocao-preco {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.btn-comprar {
+  display: block;
+  text-align: center;
+  background-color: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+
+.btn-comprar:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* ====== FOOTER ====== */
+.site-footer {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  padding-top: 3rem;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.footer-col h3 {
+  color: var(--accent);
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.footer-col p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.footer-copy {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1rem;
+}
+
+.footer-copy p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ====== ADMIN ====== */
+.admin-main {
+  padding: 3rem 0;
+  min-height: calc(100vh - 120px);
+}
+
+.admin-title {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+
+.admin-section {
+  margin-bottom: 3rem;
+}
+
+.admin-section h2 {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* formulário */
+.form-card {
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.5rem;
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-dim);
+}
+
+.form-erro {
+  background-color: #3a0a0a;
+  border: 1px solid var(--danger);
+  color: #e07070;
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* tabela admin */
+.admin-lista {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th {
+  background-color: var(--bg-card);
+  color: var(--accent);
+  text-align: left;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+}
+
+.admin-table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover td {
+  background-color: var(--bg-alt);
+}
+
+.btn-remover {
+  background-color: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.btn-remover:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+/* utilitários */
+.carregando {
+  color: var(--text-muted);
+  padding: 1rem 0;
+}
+
+.erro-msg {
+  color: #e07070;
+  padding: 1rem 0;
+}
+
+.img-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 3px;
+  background-color: var(--bg-card);
+}
